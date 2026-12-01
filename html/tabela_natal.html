@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NanyFestas.br</title>
+    <link rel="icon" type="image/png" href="https://img.icons8.com/?size=100&id=cMf7rQV7YNMb&format=png&color=000000">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Tipografia festiva, elegante e legível -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    
+
+    <!-- Configuração de Cores e Fontes Personalizadas -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        natal: {
+                            red: '#9E1B1B',
+                            redDark: '#7A1212',
+                            redLight: '#B82525',
+                            green: '#1B4332',
+                            greenDark: '#122E22',
+                            greenLight: '#2D6A4F',
+                            cream: '#FDF8EE',
+                            creamDark: '#F4E9D5',
+                            gold: '#C59B27',
+                            goldLight: '#E6C25A',
+                        }
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura sutil de papel artesanal no fundo creme */
+        .cream-paper {
+            background-color: #FDF8EE;
+            background-image: 
+                radial-gradient(rgba(197, 155, 39, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(158, 27, 27, 0.04) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+    </style>
+</head>
+<body class="bg-stone-200 min-h-screen flex flex-col items-center justify-start py-4 px-3 sm:py-8 sm:px-6 font-sans text-stone-800">
+
+    <!-- ===================================================================== -->
+    <!-- CARTÃO PRINCIPAL DO CARDÁPIO NATALINO (CAPTURADO NA IMAGEM E PDF)     -->
+    <!-- ===================================================================== -->
+    <main id="menu-card" class="w-full max-w-xl cream-paper rounded-3xl shadow-2xl overflow-hidden relative border-4 border-natal-red transition-all duration-300 flex flex-col">
+        
+        <!-- Moldura Interna Dourada e Verde -->
+        <div id="inner-frame" class="m-2.5 sm:m-4 border-2 border-natal-gold/70 rounded-2xl relative overflow-hidden flex-1 flex flex-col justify-between">
+            
+            <!-- Ornamentos Florais / Azevinho nos Cantos Superiores (SVG inline) -->
+            <svg class="w-16 h-16 sm:w-24 sm:h-24 absolute top-0 left-0 text-natal-green pointer-events-none opacity-95" viewBox="0 0 100 100" fill="none">
+                <path d="M5 5 C25 8, 35 20, 28 38 C18 32, 8 22, 5 5 Z" fill="#1B4332"/>
+                <path d="M5 5 C8 25, 20 35, 38 28 C32 18, 22 8, 5 5 Z" fill="#2D6A4F"/>
+                <path d="M12 12 C32 10, 48 18, 45 34 C34 30, 22 24, 12 12 Z" fill="#1B4332" opacity="0.85"/>
+                <circle cx="14" cy="14" r="4.5" fill="#9E1B1B"/>
+                <circle cx="22" cy="11" r="3.8" fill="#B82525"/>
+                <circle cx="11" cy="22" r="3.8" fill="#B82525"/>
+                <circle cx="13" cy="13" r="1.2" fill="#FDF8EE" opacity="0.8"/>
+            </svg>
+
+            <svg class="w-16 h-16 sm:w-24 sm:h-24 absolute top-0 right-0 text-natal-green pointer-events-none opacity-95 transform scale-x-[-1]" viewBox="0 0 100 100" fill="none">
+                <path d="M5 5 C25 8, 35 20, 28 38 C18 32, 8 22, 5 5 Z" fill="#1B4332"/>
+                <path d="M5 5 C8 25, 20 35, 38 28 C32 18, 22 8, 5 5 Z" fill="#2D6A4F"/>
+                <path d="M12 12 C32 10, 48 18, 45 34 C34 30, 22 24, 12 12 Z" fill="#1B4332" opacity="0.85"/>
+                <circle cx="14" cy="14" r="4.5" fill="#9E1B1B"/>
+                <circle cx="22" cy="11" r="3.8" fill="#B82525"/>
+                <circle cx="11" cy="22" r="3.8" fill="#B82525"/>
+                <circle cx="13" cy="13" r="1.2" fill="#FDF8EE" opacity="0.8"/>
+            </svg>
+
+            <!-- Cabeçalho Festivo -->
+            <header class="pt-7 pb-4 px-4 sm:px-8 text-center relative z-10">
+                <!-- Estrelas e Detalhe Dourado Superior -->
+                <div class="flex items-center justify-center gap-2 mb-1 text-natal-gold">
+                    <span class="text-xs sm:text-sm">✦</span>
+                    <span class="uppercase tracking-[0.25em] text-[10px] sm:text-xs font-bold text-natal-green">Cardápio Especial de Fim de Ano</span>
+                    <span class="text-xs sm:text-sm">✦</span>
+                </div>
+
+                <!-- Título Principal Bem Chamativo Acima da Tabela -->
+                <h1 class="font-serif font-extrabold text-3xl sm:text-5xl text-natal-red tracking-tight leading-tight drop-shadow-sm mt-1">
+                    Tabela de Sobremesas
+                    <span class="block font-script font-normal text-5xl sm:text-6xl text-natal-green -mt-1 sm:-mt-2 drop-shadow-sm">
+                        Natalinas
+                    </span>
+                </h1>
+
+                <!-- Linha Divisória Ornamental -->
+                <div class="flex items-center justify-center gap-3 mt-2.5 max-w-xs mx-auto">
+                    <div class="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-natal-gold to-natal-red"></div>
+                    <svg class="w-5 h-5 text-natal-red" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.8 8.5L22 9.2L16.5 13.9L18.2 21L12 17.3L5.8 21L7.5 13.9L2 9.2L9.2 8.5L12 2Z"/>
+                    </svg>
+                    <div class="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-natal-gold to-natal-red"></div>
+                </div>
+            </header>
+
+            <!-- Seção da Tabela de Sobremesas (8 Itens Completos) -->
+            <section class="px-3 sm:px-6 pb-4 relative z-10">
+                <div class="rounded-2xl overflow-hidden border-2 border-natal-green/25 shadow-md bg-white/90">
+                    <table class="w-full text-left border-collapse">
+                        <!-- Cabeçalho da Tabela -->
+                        <thead>
+                            <tr class="bg-gradient-to-r from-natal-redDark via-natal-red to-natal-redDark text-natal-cream border-b-2 border-natal-gold">
+                                <th class="py-3 px-3 sm:px-4 font-serif font-bold text-sm sm:text-base tracking-wide">
+                                    Prato
+                                </th>
+                                <th class="py-3 px-2 sm:px-3 font-serif font-bold text-sm sm:text-base tracking-wide text-center">
+                                    Serve
+                                </th>
+                                <th class="py-3 px-3 sm:px-4 font-serif font-bold text-sm sm:text-base tracking-wide text-right">
+                                    Valor
+                                </th>
+                            </tr>
+                        </thead>
+                        
+                        <!-- Corpo da Tabela com os 8 Pratos -->
+                        <tbody class="divide-y divide-natal-gold/25 text-stone-800 text-xs sm:text-sm md:text-base">
+                            <!-- Item 1 -->
+                            <tr class="bg-natal-cream/65 hover:bg-natal-creamDark/70 transition-colors">
+                                <td class="py-3 px-3 sm:px-4 font-semibold text-natal-greenDark">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-natal-red text-[10px] shrink-0">●</span>
+                                        <span>Bolos natalinos</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-2 sm:px-3 text-center font-medium text-stone-700 whitespace-nowrap">
+                                    <span class="inline-block bg-natal-green/10 text-natal-greenDark px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                                        10 a 15 pessoas
+                                    </span>
+                                </td>
+                                <td class="py-3 px-3 sm:px-4 text-right font-bold text-natal-red whitespace-nowrap">
+                                    R$ 120,00
+                                </td>
+                            </tr>
+
+                            <!-- Item 2 -->
+                            <tr class="bg-white/90 hover:bg-natal-creamDark/70 transition-colors">
+                                <td class="py-3 px-3 sm:px-4 font-semibold text-natal-greenDark">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-natal-green text-[10px] shrink-0">●</span>
+                                        <span>Pudim</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-2 sm:px-3 text-center font-medium text-stone-700 whitespace-nowrap">
+                                    <span class="inline-block bg-natal-green/10 text-natal-greenDark px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                                        8 pessoas
+                                    </span>
+                                </td>
+                                <td class="py-3 px-3 sm:px-4 text-right font-bold text-natal-red whitespace-nowrap">
+                                    R$ 50,00
+                                </td>
+                            </tr>
+
+                            <!-- Item 3 -->
+                            <tr class="bg-natal-cream/65 hover:bg-natal-creamDark/70 transition-colors">
+                                <td class="py-3 px-3 sm:px-4 font-semibold text-natal-greenDark">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-natal-red text-[10px] shrink-0">●</span>
+                                        <span>Pudim</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-2 sm:px-3 text-center font-medium text-stone-700 whitespace-nowrap">
+                                    <span class="inline-block bg-natal-green/10 text-natal-greenDark px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                                        10 a 20 pessoas
+                                    </span>
+                                </td>
+                                <td class="py-3 px-3 sm:px-4 text-right font-bold text-natal-red whitespace-nowrap">
+                                    R$ 90,00
+                                </td>
+                            </tr>
+
+                            <!-- Item 4 -->
+                            <tr class="bg-white/90 hover:bg-natal-creamDark/70 transition-colors">
+                                <td class="py-3 px-3 sm:px-4 font-semibold text-natal-greenDark">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-natal-green text-[10px] shrink-0">●</span>
+                                        <span>Bombom de uva</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-2 sm:px-3 text-center font-medium text-stone-700 whitespace-nowrap">
+                                    <span class="inline-block bg-natal-green/10 text-natal-greenDark px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                                        10 pessoas
+                                    </span>
+                                </td>
+                                <td class="py-3 px-3 sm:px-4 text-right font-bold text-natal-red whitespace-nowrap">
+                                    R$ 120,00
+                                </td>
+                            </tr>
+
+                            <!-- Item 5 -->
+                            <tr class="bg-natal-cream/65 hover:bg-natal-creamDark/70 transition-colors">
+                                <td class="py-3 px-3 sm:px-4 font-semibold text-natal-greenDark">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-natal-red text-[10px] shrink-0">●</span>
+                                        <span>Bombom de morango</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-2 sm:px-3 text-center font-medium text-stone-700 whitespace-nowrap">
+                                    <span class="inline-block bg-natal-green/10 text-natal-greenDark px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                                        10 pessoas
+                                    </span>
+                                </td>
+                                <td class="py-3 px-3 sm:px-4 text-right font-bold text-natal-red whitespace-nowrap">
+                                    R$ 125,00
+                                </td>
+                            </tr>
+
+                            <!-- Item 6 (Novo item adicionado) -->
+                            <tr class="bg-white/90 hover:bg-natal-creamDark/70 transition-colors">
+                                <td class="py-3 px-3 sm:px-4 font-semibold text-natal-greenDark">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-natal-green text-[10px] shrink-0">●</span>
+                                        <span>Bombom crocante de amendoim</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-2 sm:px-3 text-center font-medium text-stone-700 whitespace-nowrap">
+                                    <span class="inline-block bg-natal-green/10 text-natal-greenDark px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                                        10 pessoas
+                                    </span>
+                                </td>
+                                <td class="py-3 px-3 sm:px-4 text-right font-bold text-natal-red whitespace-nowrap">
+                                    R$ 120,00
+                                </td>
+                            </tr>
+
+                            <!-- Item 7 -->
+                            <tr class="bg-natal-cream/65 hover:bg-natal-creamDark/70 transition-colors">
+                                <td class="py-3 px-3 sm:px-4 font-semibold text-natal-greenDark">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-natal-red text-[10px] shrink-0">●</span>
+                                        <span>Bolo de travessa Maracujá Trufado</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-2 sm:px-3 text-center font-medium text-stone-700 whitespace-nowrap">
+                                    <span class="inline-block bg-natal-green/10 text-natal-greenDark px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                                        10 pessoas
+                                    </span>
+                                </td>
+                                <td class="py-3 px-3 sm:px-4 text-right font-bold text-natal-red whitespace-nowrap">
+                                    R$ 140,00
+                                </td>
+                            </tr>
+
+                            <!-- Item 8 -->
+                            <tr class="bg-white/90 hover:bg-natal-creamDark/70 transition-colors">
+                                <td class="py-3 px-3 sm:px-4 font-semibold text-natal-greenDark">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-natal-green text-[10px] shrink-0">●</span>
+                                        <span>Mousse de maracujá</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-2 sm:px-3 text-center font-medium text-stone-700 whitespace-nowrap">
+                                    <span class="inline-block bg-natal-green/10 text-natal-greenDark px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                                        10 pessoas
+                                    </span>
+                                </td>
+                                <td class="py-3 px-3 sm:px-4 text-right font-bold text-natal-red whitespace-nowrap">
+                                    R$ 100,00
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Espaço de Destaque Solicitado (Condições de Pedido e Prazo) -->
+            <section class="px-3 sm:px-6 pb-4 relative z-10">
+                <div class="bg-gradient-to-r from-natal-greenDark via-natal-green to-natal-greenDark text-natal-cream rounded-2xl p-3.5 sm:p-4 border-2 border-natal-gold shadow-md text-center relative overflow-hidden">
+                    <div class="flex items-center justify-center gap-2 mb-1 text-natal-goldLight text-xs uppercase tracking-widest font-bold">
+                        <span>🎄</span>
+                        <span>Atenção às Encomendas</span>
+                        <span>🎄</span>
+                    </div>
+                    <p class="font-serif font-bold text-base sm:text-lg text-natal-cream tracking-wide leading-snug">
+                        Pedidos com 50% do valor antecipado!
+                        <span class="block text-natal-goldLight font-sans font-bold text-sm sm:text-base mt-0.5">
+                            Encomendas até 20/12
+                        </span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Rodapé com Contato Solicitado -->
+            <footer class="bg-natal-redDark text-natal-cream py-3.5 px-4 sm:px-6 border-t-2 border-natal-gold text-center relative z-10">
+                <a href="https://wa.me/55849996023757" target="_blank" rel="noopener noreferrer" class="inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5 group">
+                    <span class="text-xs sm:text-sm uppercase tracking-wider text-natal-goldLight font-semibold">
+                        Entre em contato:
+                    </span>
+                    <span class="inline-flex items-center gap-2 font-bold text-lg sm:text-xl text-natal-cream tracking-wide group-hover:text-natal-goldLight transition-colors">
+                        <!-- Ícone WhatsApp SVG -->
+                        <svg class="w-5 h-5 text-emerald-400 fill-current shrink-0" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        <span>(84)9 99602-3757</span>
+                    </span>
+                </a>
+            </footer>
+        </div>
+    </main>
+<br>
+<br>
+    <title>Tabela Salgados para o natal</title>
+
+    <!-- Configuração de Cores e Fontes Personalizadas -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        natal: {
+                            red: '#8B1E24',
+                            redBright: '#9E1B22',
+                            redDark: '#6B1318',
+                            green: '#1B4D3E',
+                            greenDark: '#12362B',
+                            greenLight: '#235E4C',
+                            cream: '#FDF8EE',
+                            creamDark: '#F7EEDB',
+                            gold: '#C59B27',
+                            goldLight: '#E6C25A',
+                        }
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura sutil de papel artesanal e flocos/estrelas no fundo creme */
+        .cream-paper {
+            background-color: #FDF8EE;
+            background-image: 
+                radial-gradient(rgba(197, 155, 39, 0.09) 1px, transparent 0),
+                radial-gradient(rgba(139, 30, 36, 0.04) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+    </style>
+</head>
+<body class="bg-stone-200 min-h-screen flex flex-col items-center justify-start py-4 px-3 sm:py-8 sm:px-6 font-sans text-stone-800">
+
+    <!-- ===================================================================== -->
+    <!-- CARTÃO PRINCIPAL DO CARDÁPIO NATALINO (CAPTURADO NA IMAGEM E PDF)     -->
+    <!-- ===================================================================== -->
+    <main id="menu-card" class="w-full max-w-xl cream-paper rounded-3xl shadow-2xl overflow-hidden relative border-4 border-natal-red transition-all duration-300 flex flex-col">
+        
+        <!-- Moldura Interna Dourada -->
+        <div id="inner-frame" class="m-2.5 sm:m-4 border-2 border-natal-gold/80 rounded-2xl relative overflow-hidden flex-1 flex flex-col justify-between">
+            
+            <!-- Ornamentos Florais / Azevinho nos Cantos Superiores (SVG inline) -->
+            <svg class="w-16 h-16 sm:w-24 sm:h-24 absolute top-0 left-0 text-natal-green pointer-events-none opacity-95" viewBox="0 0 100 100" fill="none">
+                <path d="M5 5 C25 8, 35 20, 28 38 C18 32, 8 22, 5 5 Z" fill="#1B4D3E"/>
+                <path d="M5 5 C8 25, 20 35, 38 28 C32 18, 22 8, 5 5 Z" fill="#235E4C"/>
+                <path d="M12 12 C32 10, 48 18, 45 34 C34 30, 22 24, 12 12 Z" fill="#1B4D3E" opacity="0.85"/>
+                <circle cx="14" cy="14" r="4.5" fill="#8B1E24"/>
+                <circle cx="22" cy="11" r="3.8" fill="#9E1B22"/>
+                <circle cx="11" cy="22" r="3.8" fill="#9E1B22"/>
+                <circle cx="13" cy="13" r="1.2" fill="#FDF8EE" opacity="0.8"/>
+            </svg>
+
+            <svg class="w-16 h-16 sm:w-24 sm:h-24 absolute top-0 right-0 text-natal-green pointer-events-none opacity-95 transform scale-x-[-1]" viewBox="0 0 100 100" fill="none">
+                <path d="M5 5 C25 8, 35 20, 28 38 C18 32, 8 22, 5 5 Z" fill="#1B4D3E"/>
+                <path d="M5 5 C8 25, 20 35, 38 28 C32 18, 22 8, 5 5 Z" fill="#235E4C"/>
+                <path d="M12 12 C32 10, 48 18, 45 34 C34 30, 22 24, 12 12 Z" fill="#1B4D3E" opacity="0.85"/>
+                <circle cx="14" cy="14" r="4.5" fill="#8B1E24"/>
+                <circle cx="22" cy="11" r="3.8" fill="#9E1B22"/>
+                <circle cx="11" cy="22" r="3.8" fill="#9E1B22"/>
+                <circle cx="13" cy="13" r="1.2" fill="#FDF8EE" opacity="0.8"/>
+            </svg>
+
+            <!-- Flocos de neve / estrelas sutis decorativas no fundo -->
+            <svg class="w-12 h-12 absolute top-28 left-4 text-natal-gold/20 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1L13.5 9.5L22 11L13.5 12.5L12 21L10.5 12.5L2 11L10.5 9.5L12 1Z"/>
+            </svg>
+            <svg class="w-10 h-10 absolute top-32 right-5 text-natal-gold/20 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1L13.5 9.5L22 11L13.5 12.5L12 21L10.5 12.5L2 11L10.5 9.5L12 1Z"/>
+            </svg>
+
+            <!-- Cabeçalho Festivo -->
+            <header class="pt-8 pb-5 px-4 sm:px-8 text-center relative z-10">
+                <!-- Detalhe Dourado Superior -->
+                <div class="flex items-center justify-center gap-2 mb-1.5 text-natal-gold">
+                    <span class="text-xs sm:text-sm">✦</span>
+                    <span class="uppercase tracking-[0.25em] text-[10px] sm:text-xs font-bold text-natal-green">Cardápio Especial de Fim de Ano</span>
+                    <span class="text-xs sm:text-sm">✦</span>
+                </div>
+
+                <!-- Título Principal Bem Chamativo Acima da Tabela -->
+                <h1 class="font-serif font-extrabold text-3xl sm:text-5xl text-natal-red tracking-tight leading-tight drop-shadow-sm mt-1">
+                    Tabela Salgados
+                    <span class="block font-script font-normal text-5xl sm:text-6xl text-natal-green -mt-1 sm:-mt-2 drop-shadow-sm">
+                        para o natal
+                    </span>
+                </h1>
+
+                <!-- Linha Divisória Ornamental -->
+                <div class="flex items-center justify-center gap-3 mt-3 max-w-xs mx-auto">
+                    <div class="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-natal-gold to-natal-red"></div>
+                    <svg class="w-5 h-5 text-natal-red" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.8 8.5L22 9.2L16.5 13.9L18.2 21L12 17.3L5.8 21L7.5 13.9L2 9.2L9.2 8.5L12 2Z"/>
+                    </svg>
+                    <div class="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-natal-gold to-natal-red"></div>
+                </div>
+            </header>
+
+            <!-- Seção da Tabela de Salgados (4 Itens Completos) -->
+            <section id="table-section" class="px-3 sm:px-6 pb-5 relative z-10">
+                <div class="rounded-2xl overflow-hidden border-2 border-natal-green/25 shadow-md bg-white/95">
+                    <table class="w-full text-left border-collapse">
+                        <!-- Cabeçalho da Tabela -->
+                        <thead>
+                            <tr class="bg-gradient-to-r from-natal-redDark via-natal-red to-natal-redDark text-natal-cream border-b-2 border-natal-gold">
+                                <th class="py-3.5 px-3 sm:px-5 font-serif font-bold text-sm sm:text-base tracking-wide">
+                                    Prato
+                                </th>
+                                <th class="py-3.5 px-2 sm:px-3 font-serif font-bold text-sm sm:text-base tracking-wide text-center">
+                                    Serve
+                                </th>
+                                <th class="py-3.5 px-3 sm:px-5 font-serif font-bold text-sm sm:text-base tracking-wide text-right">
+                                    Valor
+                                </th>
+                            </tr>
+                        </thead>
+                        
+                        <!-- Corpo da Tabela com os 4 Pratos Salgados -->
+                        <tbody id="menu-tbody" class="divide-y divide-natal-gold/30 text-stone-800 text-xs sm:text-sm md:text-base">
+                            <!-- Item 1 -->
+                            <tr class="bg-natal-cream/70 hover:bg-natal-creamDark/80 transition-colors">
+                                <td class="py-4 px-3 sm:px-5 font-semibold text-natal-greenDark">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-natal-red text-[10px] shrink-0">●</span>
+                                        <span>Empadão de frango</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2 sm:px-3 text-center font-medium text-stone-700 whitespace-nowrap">
+                                    <span class="inline-block bg-natal-green/10 text-natal-greenDark px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        Serve até 10 pessoas
+                                    </span>
+                                </td>
+                                <td class="py-4 px-3 sm:px-5 text-right font-bold text-natal-red whitespace-nowrap text-sm sm:text-base">
+                                    R$ 130,00
+                                </td>
+                            </tr>
+
+                            <!-- Item 2 -->
+                            <tr class="bg-white/95 hover:bg-natal-creamDark/80 transition-colors">
+                                <td class="py-4 px-3 sm:px-5 font-semibold text-natal-greenDark">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-natal-green text-[10px] shrink-0">●</span>
+                                        <span>Torta salgada simples</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2 sm:px-3 text-center font-medium text-stone-700 whitespace-nowrap">
+                                    <span class="inline-block bg-natal-green/10 text-natal-greenDark px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        Serve até 10 pessoas
+                                    </span>
+                                </td>
+                                <td class="py-4 px-3 sm:px-5 text-right font-bold text-natal-red whitespace-nowrap text-sm sm:text-base">
+                                    R$ 80,00
+                                </td>
+                            </tr>
+
+                            <!-- Item 3 -->
+                            <tr class="bg-natal-cream/70 hover:bg-natal-creamDark/80 transition-colors">
+                                <td class="py-4 px-3 sm:px-5 font-semibold text-natal-greenDark">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-natal-red text-[10px] shrink-0">●</span>
+                                        <span>Torta salgada de frango</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2 sm:px-3 text-center font-medium text-stone-700 whitespace-nowrap">
+                                    <span class="inline-block bg-natal-green/10 text-natal-greenDark px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        Serve até 10 pessoas
+                                    </span>
+                                </td>
+                                <td class="py-4 px-3 sm:px-5 text-right font-bold text-natal-red whitespace-nowrap text-sm sm:text-base">
+                                    R$ 130,00
+                                </td>
+                            </tr>
+
+                            <!-- Item 4 -->
+                            <tr class="bg-white/95 hover:bg-natal-creamDark/80 transition-colors">
+                                <td class="py-4 px-3 sm:px-5 font-semibold text-natal-greenDark">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-natal-green text-[10px] shrink-0">●</span>
+                                        <span>Lasanha de carne moída</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-2 sm:px-3 text-center font-medium text-stone-700 whitespace-nowrap">
+                                    <span class="inline-block bg-natal-green/10 text-natal-greenDark px-2.5 py-1 rounded-full text-xs font-semibold">
+                                        Serve até 10 pessoas
+                                    </span>
+                                </td>
+                                <td class="py-4 px-3 sm:px-5 text-right font-bold text-natal-red whitespace-nowrap text-sm sm:text-base">
+                                    R$ 150,00
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Espaço de Destaque Solicitado (Condições de Pedido e Prazo) -->
+            <section class="px-3 sm:px-6 pb-5 relative z-10">
+                <div class="bg-gradient-to-r from-natal-greenDark via-natal-green to-natal-greenDark text-natal-cream rounded-2xl p-4 sm:p-5 border-2 border-natal-gold shadow-md text-center relative overflow-hidden">
+                    <div class="flex items-center justify-center gap-2 mb-1 text-natal-goldLight text-xs uppercase tracking-widest font-bold">
+                        <span>🎄</span>
+                        <span>Atenção às Encomendas</span>
+                        <span>🎄</span>
+                    </div>
+                    <p class="font-serif font-bold text-base sm:text-lg text-natal-cream tracking-wide leading-snug">
+                        Pedidos com 50% do valor antecipado!
+                        <span class="block text-natal-goldLight font-sans font-bold text-sm sm:text-base mt-1">
+                            Encomendas até 20/12
+                        </span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Rodapé com Contato Solicitado -->
+            <footer class="bg-natal-redDark text-natal-cream py-4 px-4 sm:px-6 border-t-2 border-natal-gold text-center relative z-10">
+                <a href="https://wa.me/55849996023757" target="_blank" rel="noopener noreferrer" class="inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5 group">
+                    <span class="text-xs sm:text-sm uppercase tracking-wider text-natal-goldLight font-semibold">
+                        Entre em contato:
+                    </span>
+                    <span class="inline-flex items-center gap-2 font-bold text-lg sm:text-xl text-natal-cream tracking-wide group-hover:text-natal-goldLight transition-colors">
+                        <!-- Ícone WhatsApp SVG -->
+                        <svg class="w-5 h-5 text-emerald-400 fill-current shrink-0" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        <span>(84)9 99602-3757</span>
+                    </span>
+                </a>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Scripts para Interatividade (Download PNG e Alternância de Layout) -->
+    <script>
+        let isVerticalStory = false;
+
+        /**
+         * Exibe uma notificação elegante na tela sem usar alert()
+         */
+        function showToast(message) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        /**
+         * Alterna a proporção do cardápio entre Feed (4:5) e Story (9:16)
+         */
+        function toggleFormat() {
+            const card = document.getElementById('menu-card');
+            const label = document.getElementById('format-label');
+            const rows = document.querySelectorAll('#menu-tbody td');
+            isVerticalStory = !isVerticalStory;
+
+            if (isVerticalStory) {
+                card.classList.remove('max-w-xl');
+                card.classList.add('max-w-[430px]', 'min-h-[765px]');
+                rows.forEach(td => {
+                    td.classList.remove('py-4');
+                    td.classList.add('py-5');
+                });
+                label.textContent = 'Formato: Story (9:16)';
+                showToast('Formato ajustado para Story (9:16)! Clique em Baixar Imagem.');
+            } else {
+                card.classList.remove('max-w-[430px]', 'min-h-[765px]');
+                card.classList.add('max-w-xl');
+                rows.forEach(td => {
+                    td.classList.remove('py-5');
+                    td.classList.add('py-4');
+                });
+                label.textContent = 'Formato: Feed (4:5)';
+                showToast('Formato ajustado para Feed (4:5)!');
+            }
+        }
+
+        /**
+         * Converte o cardápio em uma imagem PNG de alta resolução e baixa automaticamente
+         */
+        async function downloadMenuImage() {
+            const card = document.getElementById('menu-card');
+            const btn = document.getElementById('btn-download');
+            const btnText = document.getElementById('download-text');
+            
+            try {
+                btn.disabled = true;
+                btnText.textContent = 'Gerando imagem...';
+
+                // Aguarda fontes carregarem completamente
+                await document.fonts.ready;
+
+                const canvas = await html2canvas(card, {
+                    scale: 3, // Alta resolução para não perder nitidez no Instagram/WhatsApp
+                    useCORS: true,
+                    backgroundColor: null,
+                    logging: false
+                });
+
+                const fileName = isVerticalStory 
+                    ? 'Tabela-Salgados-Natal-Story.png' 
+                    : 'Tabela-Salgados-Natal-Feed.png';
+
+                const link = document.createElement('a');
+                link.download = fileName;
+                link.href = canvas.toDataURL('image/png', 1.0);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showToast('Imagem PNG baixada com sucesso!');
+            } catch (error) {
+                console.error('Erro ao gerar imagem:', error);
+                showToast('Não foi possível baixar automaticamente. Use "Imprimir / PDF".');
+            } finally {
+                btn.disabled = false;
+                btnText.textContent = 'Baixar Imagem (PNG)';
+            }
+        } }
+    </script>
+</body>
+</html>
