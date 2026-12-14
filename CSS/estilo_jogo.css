@@ -1,0 +1,270 @@
+/* Importando fontes temáticas: Cinzel (medieval/épica) e Lora (leitura clássica) */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --abismo-escuro: #04131c;
+  --oceano-profundo: #0a2736;
+  --agua-turquesa: #144d5c;
+  --brilho-magico: #48cae4;
+  --ouro-antigo: #d4af37;
+  --ouro-claro: #f3d570;
+  --bronze-escuro: #7a5c21;
+  --pergaminho: #f4ebd0;
+  --tinta-escura: #1b1409;
+  --sombra-mar: rgba(2, 10, 15, 0.85);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Lora', Georgia, serif;
+  color: var(--pergaminho);
+  /* Gradiente simulando a luz da superfície descendo para o abismo oceânico */
+  background: radial-gradient(circle at top center, #134e5e 0%, var(--oceano-profundo) 45%, var(--abismo-escuro) 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Efeito sutil de luz subaquática no topo */
+body::before {
+  content: "";
+  position: fixed;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80vw;
+  height: 250px;
+  background: radial-gradient(ellipse at center, rgba(72, 202, 228, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Container estilo Baú / Relíquia Submersa */
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  background: linear-gradient(165deg, rgba(13, 43, 58, 0.92), rgba(5, 22, 32, 0.96));
+  border: 3px solid var(--ouro-antigo);
+  border-radius: 16px;
+  padding: 32px 28px;
+  text-align: center;
+  box-shadow: 
+    0 20px 50px var(--sombra-mar),
+    inset 0 0 25px rgba(72, 202, 228, 0.12),
+    0 0 15px rgba(212, 175, 55, 0.25);
+  backdrop-filter: blur(6px);
+}
+
+/* Ornamento interno pontilhado (estilo mapa náutico antigo) */
+.container::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 1px dashed rgba(212, 175, 55, 0.4);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* Títulos */
+h1, h2, h3 {
+  font-family: 'Cinzel', serif;
+  color: var(--ouro-claro);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.8);
+}
+
+h1 {
+  font-size: 1.85rem;
+  margin-bottom: 8px;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.35);
+  padding-bottom: 12px;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  color: var(--brilho-magico);
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 18px 0 10px;
+  color: var(--ouro-antigo);
+}
+
+.container > p {
+  font-style: italic;
+  color: #bce0ea;
+  margin-bottom: 22px;
+  font-size: 1.05rem;
+}
+
+/* Seções */
+#inicio, #jogo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Select de Dificuldade e Input Numérico */
+select, input[type="number"] {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 2px solid var(--ouro-antigo);
+  background-color: var(--pergaminho);
+  color: var(--tinta-escura);
+  outline: none;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: all 0.3s ease;
+}
+
+select {
+  width: 75%;
+  cursor: pointer;
+  text-align: center;
+}
+
+select:focus, input[type="number"]:focus {
+  border-color: var(--brilho-magico);
+  box-shadow: 0 0 12px rgba(72, 202, 228, 0.6);
+}
+
+/* Barra de Status (Vidas e Ajudas) */
+.informacoes {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  background: rgba(4, 19, 28, 0.75);
+  border: 1px solid var(--bronze-escuro);
+  border-radius: 10px;
+  padding: 10px 15px;
+  margin-bottom: 8px;
+}
+
+.informacoes p {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  color: var(--pergaminho);
+}
+
+.informacoes span {
+  font-weight: 900;
+  color: var(--ouro-claro);
+  font-size: 1.1rem;
+  margin-left: 4px;
+}
+
+/* Mensagem principal do desafio */
+#mensagem {
+  font-size: 1.1rem;
+  color: #e0f7fa;
+  background: rgba(20, 77, 92, 0.35);
+  padding: 10px 16px;
+  border-radius: 8px;
+  border-left: 4px solid var(--brilho-magico);
+  width: 100%;
+}
+
+/* Área de palpite */
+.entrada {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.entrada input[type="number"] {
+  width: 60%;
+  text-align: center;
+}
+
+/* Botões estilo Medalhão de Ouro / Artefato */
+button {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 2px solid var(--ouro-claro);
+  background: linear-gradient(180deg, #b88a28 0%, #7c5812 100%);
+  color: #fff9e6;
+  cursor: pointer;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+button:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.45);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Botão PLAY em destaque */
+#inicio button {
+  width: 75%;
+  margin-top: 8px;
+  font-size: 1.1rem;
+  padding: 14px;
+}
+
+/* Botões de Ajuda (Estilo Cristal Místico Submerso) */
+button[onclick^="ajuda"] {
+  width: 100%;
+  background: linear-gradient(180deg, #165b6d 0%, #0b333e 100%);
+  border-color: var(--brilho-magico);
+  color: #e0fbfc;
+  font-size: 0.85rem;
+  padding: 10px 14px;
+}
+
+button[onclick^="ajuda"]:hover {
+  box-shadow: 0 0 14px rgba(72, 202, 228, 0.55);
+}
+
+/* Área de Resultado */
+#resultado {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--ouro-claro);
+  min-height: 24px;
+}
+
+/* Botão Reiniciar (Estilo Coral / Âncora Enferrujada) */
+#btnReiniciar {
+  margin-top: 10px;
+  width: 100%;
+  background: linear-gradient(180deg, #6e2b2b 0%, #421616 100%);
+  border-color: #c97a7a;
+}
+
+#btnReiniciar:hover {
+  box-shadow: 0 0 14px rgba(201, 122, 122, 0.5);
+}
