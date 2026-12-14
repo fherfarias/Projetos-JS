@@ -1,0 +1,202 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #fbf7ec; /* Creme amanteigado bem suave */
+  background-image: radial-gradient(#dce8c8 1.2px, transparent 1.2px);
+  background-size: 20px 20px; /* Pontilhado delicado estilo caderninho */
+  color: #3d4a36; /* Verde-musgo escuro para ótima leitura */
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.container {
+  background: #fffdf7; /* Creme clarinho */
+  width: 100%;
+  max-width: 520px;
+  padding: 26px;
+  border-radius: 24px;
+  border: 2px solid #d9e6c3;
+  box-shadow: 0 10px 24px rgba(96, 125, 69, 0.12);
+}
+
+h1 {
+  font-size: 1.65rem;
+  margin-bottom: 18px;
+  color: #4f6d3a; /* Verde abacate/folha */
+  text-align: center;
+  letter-spacing: -0.3px;
+}
+
+h1::before {
+  content: "🥑 ";
+}
+
+.formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background-color: #f3f8e8; /* Verde bem clarinho */
+  padding: 12px;
+  border-radius: 18px;
+  border: 1.5px dashed #b9d198;
+  margin-bottom: 24px;
+}
+
+.formulario label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #4f6d3a;
+}
+
+.formulario input,
+.formulario select,
+.formulario button {
+  padding: 9px 13px;
+  border-radius: 14px;
+  border: 1.5px solid #c5dba8;
+  font-size: 0.92rem;
+  background-color: #ffffff;
+  color: #3d4a36;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.formulario input {
+  flex: 1;
+  min-width: 135px;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+  border-color: #7ea157;
+  box-shadow: 0 0 0 3px rgba(126, 161, 87, 0.18);
+}
+
+.formulario button {
+  background-color: #7ea157; /* Verde abacate vibrante */
+  color: #fffdf7;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #5d7c3b; /* Efeito fofinho de botão */
+}
+
+.formulario button:hover {
+  background-color: #6e9048;
+  transform: translateY(-1px);
+}
+
+.formulario button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #5d7c3b;
+}
+
+.categoria-bloco {
+  background-color: #fbfdf6;
+  border: 1px solid #e4efd4;
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.categoria-bloco h2 {
+  font-size: 1.08rem;
+  margin-bottom: 10px;
+  color: #4f6d3a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+ol {
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 7px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background-color: #f4f9eb;
+  border: 1px solid #e2eed0;
+  transition: background-color 0.2s ease;
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+li:hover {
+  background-color: #ebf4dc;
+}
+
+.item-conteudo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.item-conteudo input[type="checkbox"] {
+  accent-color: #6e9048;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.item-texto {
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.95rem;
+}
+
+.comprado {
+  text-decoration: line-through;
+  color: #97a68c;
+}
+
+.btn-excluir {
+  background: #fff0f0;
+  border: 1px solid #f7c6c7;
+  border-radius: 999px;
+  color: #c95b5b;
+  font-weight: bold;
+  font-size: 0.85rem;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-excluir:hover {
+  background-color: #e57373;
+  color: #ffffff;
+  border-color: #e57373;
+  transform: scale(1.08);
+}
+
+.voltar {
+  display: inline-block;
+  margin-top: 8px;
+  text-decoration: none;
+  color: #6b4c35; /* Tom suave inspirado no carocinho do abacate */
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background-color: #f7efe6;
+  transition: background-color 0.2s ease;
+}
+
+.voltar:hover {
+  background-color: #ede0d1;
+}

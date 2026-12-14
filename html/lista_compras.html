@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Compras</title>
+  <link rel="stylesheet" href="../CSS/estilo_compras.css">
+</head>
+<body>
+  <main class="container">
+    <h1>🛒 Lista de Compras</h1>
+
+    <form id="form-compras" class="formulario">
+      <label for="input-produto">Produto:</label>
+      <input type="text" id="input-produto" placeholder="Digite um item" required>
+
+      <select id="select-categoria" aria-label="Categoria do produto">
+        <option value="limpeza">Limpeza</option>
+        <option value="frutas" selected>Frutas</option>
+        <option value="mercearia">Mercearia</option>
+        <option value="congelados">Congelados</option>
+      </select>
+
+      <button type="submit">Adicionar</button>
+    </form>
+
+    <section class="categorias">
+      <div class="categoria-bloco">
+        <h2>🧼 Limpeza (<span id="cont-limpeza">0</span>)</h2>
+        <ol id="lista-limpeza"></ol>
+      </div>
+
+      <div class="categoria-bloco">
+        <h2>🍎 Frutas (<span id="cont-frutas">0</span>)</h2>
+        <ol id="lista-frutas"></ol>
+      </div>
+
+      <div class="categoria-bloco">
+        <h2>🛒 Mercearia (<span id="cont-mercearia">0</span>)</h2>
+        <ol id="lista-mercearia"></ol>
+      </div>
+
+      <div class="categoria-bloco">
+        <h2>❄️ Congelados (<span id="cont-congelados">0</span>)</h2>
+        <ol id="lista-congelados"></ol>
+      </div>
+    </section>
+
+    <a href="../index.html" class="voltar">← Voltar ao Portfólio</a>
+  </main>
+
+  <script src="../JS/lista_compras.js"></script>
+</body>
+</html>
